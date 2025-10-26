@@ -1,0 +1,118 @@
+>>> ip = IP()
+>>> ip.show()
+###[ IP ]### 
+  version   = 4
+  ihl       = None
+  tos       = 0x0
+  len       = None
+  id        = 1
+  flags     = 
+  frag      = 0
+  ttl       = 64
+  proto     = hopopt
+  chksum    = None
+  src       = 127.0.0.1
+  dst       = 127.0.0.1
+  \options   \
+
+>>> ip.dst = '172.16.118.129'
+>>> ip.show()
+###[ IP ]### 
+  version   = 4
+  ihl       = None
+  tos       = 0x0
+  len       = None
+  id        = 1
+  flags     = 
+  frag      = 0
+  ttl       = 64
+  proto     = hopopt
+  chksum    = None
+  src       = 172.16.118.1
+  dst       = 172.16.118.129
+  \options   \
+
+>>> tcp = TCP()
+>>> tcp.show()
+###[ TCP ]### 
+  sport     = ftp_data
+  dport     = http
+  seq       = 0
+  ack       = 0
+  dataofs   = None
+  reserved  = 0
+  flags     = S
+  window    = 8192
+  chksum    = None
+  urgptr    = 0
+  options   = ''
+
+>>> tcp.summary()
+'TCP ftp_data > http S'
+
+>>> tcp.sport=5001
+>>> tcp.dport=5002
+>>> tcp.flags = 'SA'
+
+>>> tcp.summary()
+'TCP 5001 > 5002 SA'
+
+>>> pckt = ip/tcp
+>>> pckt.show()
+###[ IP ]### 
+  version   = 4
+  ihl       = None
+  tos       = 0x0
+  len       = None
+  id        = 1
+  flags     = 
+  frag      = 0
+  ttl       = 64
+  proto     = tcp
+  chksum    = None
+  src       = 172.16.118.1
+  dst       = 172.16.118.129
+  \options   \
+###[ TCP ]### 
+     sport     = 5001
+     dport     = 5002
+     seq       = 0
+     ack       = 0
+     dataofs   = None
+     reserved  = 0
+     flags     = SA
+     window    = 8192
+     chksum    = None
+     urgptr    = 0
+     options   = ''
+
+>>> pckt2 = IP(dst='127.16.118.129')/TCP(sport=5001,dport=5002,flags='SA')
+>>> pckt2.show()
+###[ IP ]### 
+  version   = 4
+  ihl       = None
+  tos       = 0x0
+  len       = None
+  id        = 1
+  flags     = 
+  frag      = 0
+  ttl       = 64
+  proto     = tcp
+  chksum    = None
+  src       = 127.0.0.1
+  dst       = 127.16.118.129
+  \options   \
+###[ TCP ]### 
+     sport     = 5001
+     dport     = 5002
+     seq       = 0
+     ack       = 0
+     dataofs   = None
+     reserved  = 0
+     flags     = SA
+     window    = 8192
+     chksum    = None
+     urgptr    = 0
+     options   = ''
+
+>>> 
